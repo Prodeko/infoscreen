@@ -138,18 +138,26 @@ const useAutoRefreshingViewerCount = (
 	refreshIntervalMS: number = 60 * 1000,
 ) => {
 	const [onAir, setOnAir] = useState<boolean>(false)
+	// True while the last request failed, so the box doesn't claim no one is
+	// watching when it can't tell
+	const [failed, setFailed] = useState(false)
 
 	const fetchViewerCount = useCallback(async () => {
 		try {
 			// The proxy in vite.config.ts adds the password
 			const response = await fetch('/kiltiskameraproxy/on_air')
-			const data = await response.json()
+			if (!response.ok) {
+				throw new Error(`on_air failed with status ${response.status}`)
+			}
+			const data = (await response.json()) as { onAir: boolean }
 			setOnAir(data.onAir)
+			setFailed(false)
 		} catch (error) {
 			console.error(
 				'Failed to fetch viewer count. Maybe the Kiltiskamera is down?',
 				error,
 			)
+			setFailed(true)
 		}
 	}, [])
 
@@ -164,7 +172,7 @@ const useAutoRefreshingViewerCount = (
 		fetchViewerCount()
 	}, [fetchViewerCount])
 
-	return { onAir }
+	return { onAir, failed }
 }
 
 const Time = () => {
@@ -198,7 +206,15 @@ const Time = () => {
 }
 
 const Viewers = () => {
-	const { onAir } = useAutoRefreshingViewerCount(2000)
+	const { onAir, failed } = useAutoRefreshingViewerCount(2000)
+
+	if (failed) {
+		return (
+			<div className="p-4 rounded-lg bg-stone-200 text-stone-500">
+				<p className="text-xl font-light">Kiltiskamera ei vastaa</p>
+			</div>
+		)
+	}
 
 	return (
 		<div className="flex items-center justify-center p-4 rounded-lg shadow-inner relative">
@@ -319,8 +335,10 @@ const App = () => {
 				})
 			: null
 
+	// The sidebar has a fixed width: a track sized by fr grows to fit its
+	// content, so a long song name stretched it across the screen
 	return (
-		<main className="grid grid-rows-1 grid-cols-[8fr_1fr] h-screen">
+		<main className="grid grid-rows-1 grid-cols-[minmax(0,1fr)_15rem] h-screen">
 			<div className="h-full p-4">
 				<Rotator defaultRotationInterval={10000}>
 					{isLunchTime && (
