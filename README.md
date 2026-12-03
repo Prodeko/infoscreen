@@ -28,8 +28,7 @@ The main area rotates through these slides:
 
 The sidebar shows the date and time (with today's flag day, if any, from
 `src/flagDays.ts`), the weather in Otaniemi
-([Open-Meteo](https://open-meteo.com)), the next HSL departures, the two
-coffee pots from [kahvikilke](https://kahvi.prodeko.org), what the guild
+([Open-Meteo](https://open-meteo.com)), the next HSL departures, what the guild
 room's Spotify is playing (only while something plays, see below), and
 whether someone is watching Kiltiskamera.
 

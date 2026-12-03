@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { withBamskits } from './Bamskit'
 import Biliskilke, { type BilisStats } from './Biliskilke'
-import Coffee from './Coffee'
 import Countdown, { type CountdownEntry, getNextCountdown } from './Countdown'
 import { fetchWeekEvents, type WeekEvents } from './calendarApi'
 import Elections, { type VaaliElection } from './Elections'
@@ -440,7 +439,6 @@ const App = () => {
 					error={hslPoll.error}
 					maxRows={nowPlayingPoll.data ? 4 : undefined}
 				/>
-				<Coffee />
 				<NowPlaying data={nowPlayingPoll.data} />
 				<div className="mt-auto">
 					<Viewers />
