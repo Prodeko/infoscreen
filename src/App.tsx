@@ -38,7 +38,7 @@ import { useNightMode } from './useNightMode'
 import { fetchJson, usePolling } from './usePolling'
 import { useReloadOnNewBuild } from './useReloadOnNewBuild'
 import { VERSION, VERSION_NAME } from './version'
-import Weather from './Weather'
+// import Weather from './Weather'
 import WeekCalendar from './WeekCalendar'
 
 const RESTAURANT_IDS = ['7', '52', '2'] // TUAS, A Bloc, T-talo, Täffä
@@ -429,14 +429,11 @@ const App = () => {
 			</div>
 			<div className="bg-stone-100 h-full text-center flex flex-col gap-3 shadow-md p-3">
 				<Time />
-				<Weather />
-				{/* The sidebar fits the screen exactly, so the song card takes the
-				    room of two departure rows */}
-				<SidebarDepartures
-					data={hsl}
-					error={hslPoll.error}
-					maxRows={nowPlayingPoll.data ? 4 : undefined}
-				/>
+				{/* <Weather /> */}
+				{/* With the weather off, every departure row fits next to the song
+				    card. If the weather comes back, cap the rows while a song plays
+				    (maxRows={nowPlayingPoll.data ? 4 : undefined}) */}
+				<SidebarDepartures data={hsl} error={hslPoll.error} />
 				<NowPlaying data={nowPlayingPoll.data} />
 				<div className="mt-auto">
 					<Viewers />
