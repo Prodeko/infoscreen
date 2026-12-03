@@ -93,7 +93,9 @@ stays hidden.
    `SPOTIFY_CLIENT_SECRET`, on any computer with a browser.
 3. Run `npm run spotify-login`, open the link it prints, sign in with the
    guild room account and allow access. It prints `SPOTIFY_REFRESH_TOKEN=…`.
-4. Put all three lines in the Pi's `.env` and restart the service.
+4. Add the token line to this computer's `.env` too, then copy all three to
+   the Pi and restart the service with
+   `scripts/pi-env.sh SPOTIFY_CLIENT_ID SPOTIFY_CLIENT_SECRET SPOTIFY_REFRESH_TOKEN`.
 
 The tokens and the secret stay on the Pi (`server/spotify.ts`); the page only
 sees the song. If the card stops showing while music plays, the refresh
@@ -124,6 +126,13 @@ NAMU_INFOSCREEN_KEY=same_as_namu2_INFOSCREEN_API_KEY
 The older `VITE_KILTISKAMERA_ON_AIR_PASSWORD` and `VITE_HSL_SUBSCRIPTION_KEY`
 names still work, but rename them when you next touch the file. Restart the
 service after changing `.env`: the proxy reads it on start.
+
+`scripts/pi-env.sh` does both from your own computer over ssh (the
+`infoscreen` host, or `INFOSCREEN_HOST`). Without arguments it opens the
+Pi's `.env` in nano; with key names, e.g.
+`scripts/pi-env.sh HSL_SUBSCRIPTION_KEY`, it copies those lines from your own
+`.env`, replacing the Pi's old ones. Either way the previous file is kept as
+`.env.bak` and the service is restarted.
 
 `secretpassword` value can be looked up from the Azure environment values for kiltiskamera app.
 
