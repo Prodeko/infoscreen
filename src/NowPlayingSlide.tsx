@@ -26,20 +26,20 @@ const NowPlayingSlide = ({
 			) : (
 				<span className="emoji text-[16rem] shrink-0">🎵</span>
 			)}
-			<div className="min-w-0 flex-1 flex flex-col gap-6">
+			<div className="min-w-0 flex-1 flex flex-col gap-4">
 				<p className="text-3xl font-semibold uppercase tracking-wider text-emerald-600">
 					Nyt soi kiltahuoneella
 				</p>
-				<h1 className="text-7xl font-bold leading-tight line-clamp-3">
+				<h1 className="text-6xl font-bold leading-tight line-clamp-2">
 					{data.title}
 				</h1>
-				<p className="text-5xl leading-tight text-stone-700 line-clamp-2">
+				<p className="text-4xl leading-tight text-stone-700 line-clamp-1">
 					{data.artists}
 				</p>
 				{data.album && data.album !== data.title && (
-					<p className="text-3xl text-stone-500 line-clamp-1">{data.album}</p>
+					<p className="text-2xl text-stone-500 line-clamp-1">{data.album}</p>
 				)}
-				<div className="mt-8">
+				<div className="mt-4">
 					<SongProgressBar
 						key={data.title}
 						progressMs={progressMs}
@@ -51,6 +51,36 @@ const NowPlayingSlide = ({
 						<span>{formatSongTime(data.durationMs)}</span>
 					</div>
 				</div>
+				{data.upNext.length > 0 && (
+					<div className="mt-6">
+						<p className="text-xl font-semibold uppercase tracking-wider text-stone-500">
+							Seuraavaksi
+						</p>
+						<ol className="mt-2 flex flex-col gap-2">
+							{data.upNext.map((song, index) => (
+								<li
+									// biome-ignore lint/suspicious/noArrayIndexKey: the same song can be queued twice
+									key={index}
+									className="flex items-center gap-4 min-w-0"
+								>
+									{song.image ? (
+										<img
+											src={song.image}
+											alt=""
+											className="w-12 h-12 rounded-md object-cover shrink-0"
+										/>
+									) : (
+										<span className="emoji text-4xl shrink-0">🎵</span>
+									)}
+									<p className="text-2xl leading-tight truncate min-w-0">
+										{song.title}
+										<span className="text-stone-500"> · {song.artists}</span>
+									</p>
+								</li>
+							))}
+						</ol>
+					</div>
+				)}
 			</div>
 		</div>
 	)

@@ -14,6 +14,13 @@ export type NowPlayingData = {
 	imageLarge: string | null
 	progressMs: number
 	durationMs: number
+	upNext: UpNextData[]
+}
+
+export type UpNextData = {
+	title: string
+	artists: string
+	image: string | null
 }
 
 export const loadNowPlaying = async (): Promise<NowPlayingData | null> => {
@@ -88,6 +95,24 @@ const NowPlaying = ({ data }: { data: NowPlayingData | null }) => {
 				<span>{formatSongTime(progressMs)}</span>
 				<span>{formatSongTime(data.durationMs)}</span>
 			</div>
+			{/* Two fit the sidebar; the slide shows more */}
+			{data.upNext.length > 0 && (
+				<div className="border-t border-stone-200 mt-2 pt-2">
+					<p className="text-xs font-semibold uppercase tracking-wide text-stone-500">
+						Seuraavaksi
+					</p>
+					{data.upNext.slice(0, 2).map((song, index) => (
+						<p
+							// biome-ignore lint/suspicious/noArrayIndexKey: the same song can be queued twice
+							key={index}
+							className="text-sm leading-tight truncate mt-1"
+						>
+							{song.title}
+							<span className="text-stone-500"> · {song.artists}</span>
+						</p>
+					))}
+				</div>
+			)}
 		</div>
 	)
 }
