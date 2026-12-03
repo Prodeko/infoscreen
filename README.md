@@ -145,9 +145,11 @@ restart. Restart the service only after changing `.env` or `vite.config.ts`,
 which are read when it starts.
 
 The Pi updates itself every hour: `scripts/update-pi.sh` pulls master and,
-if there is anything new, installs dependencies, builds, and restarts the
-service when `vite.config.ts`, `server/` or the dependencies changed. It runs
-from the `pi` user's crontab (`crontab -e`):
+if there is anything new since the last finished deploy, installs
+dependencies, builds, and restarts the service when `vite.config.ts`,
+`server/` or the dependencies changed. The last finished deploy is kept in
+`.git/infoscreen-deployed`, so a build that failed or was cut short is tried
+again on the next run. It runs from the `pi` user's crontab (`crontab -e`):
 
 ```
 0 * * * * /home/pi/infoscreen/scripts/update-pi.sh >> /home/pi/infoscreen-update.log 2>&1
