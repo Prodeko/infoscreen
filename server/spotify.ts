@@ -2,7 +2,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http'
 import type { Plugin } from 'vite'
 
 // Serves /api/spotify-now-playing: what the guild room's Spotify account is
-// playing right now, trimmed to what the sidebar shows.
+// playing right now, trimmed to what the sidebar card and the slide show.
 //
 // Spotify's Web API needs a user's access token. The account signs in once
 // with `npm run spotify-login` (scripts/spotify-login.mjs), which prints a
@@ -21,6 +21,8 @@ export type NowPlaying = {
 	artists: string
 	album: string
 	image: string | null
+	// The biggest cover, for the full-screen slide
+	imageLarge: string | null
 	progressMs: number
 	durationMs: number
 }
@@ -50,27 +52,36 @@ type Credentials = {
 	refreshToken: string
 }
 
+const byWidth = (images: SpotifyImage[] = []) =>
+	[...images].sort((a, b) => (a.width ?? 0) - (b.width ?? 0))
+
 // The smallest cover that is still at least 200 px wide
-const pickImage = (images: SpotifyImage[] = []) => {
-	const sorted = [...images].sort((a, b) => (a.width ?? 0) - (b.width ?? 0))
+const pickImage = (images?: SpotifyImage[]) => {
+	const sorted = byWidth(images)
 	return (
 		(sorted.find((image) => (image.width ?? 0) >= 200) ?? sorted.at(-1))?.url ??
 		null
 	)
 }
 
+// Spotify's biggest cover is 640 px
+const pickLargeImage = (images?: SpotifyImage[]) =>
+	byWidth(images).at(-1)?.url ?? null
+
 const toNowPlaying = (data: SpotifyCurrentlyPlaying): NowPlaying | null => {
 	const item = data.item
 	if (!data.is_playing || !item) {
 		return null
 	}
+	const images = item.album?.images ?? item.images ?? item.show?.images
 	return {
 		title: item.name,
 		artists: item.artists
 			? item.artists.map((artist) => artist.name).join(', ')
 			: (item.show?.publisher ?? ''),
 		album: item.album?.name ?? item.show?.name ?? '',
-		image: pickImage(item.album?.images ?? item.images ?? item.show?.images),
+		image: pickImage(images),
+		imageLarge: pickLargeImage(images),
 		progressMs: data.progress_ms ?? 0,
 		durationMs: item.duration_ms,
 	}

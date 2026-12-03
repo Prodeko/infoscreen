@@ -10,6 +10,7 @@ import McKinseyLogo from './McKinseyLogo'
 import { Menu } from './Menu'
 import Namukilke, { type NamuStats } from './Namukilke'
 import NowPlaying, { loadNowPlaying } from './NowPlaying'
+import NowPlayingSlide from './NowPlayingSlide'
 import PterIdeas, { type PterIdea } from './PterIdeas'
 // Rain radar hidden for now; uncomment this and the slide below to bring it back
 // import RainMap from './RainMap'
@@ -410,6 +411,12 @@ const App = () => {
 							stats={bilisPoll.data}
 							rotationInterval={20000}
 							{...freshness(bilisPoll)}
+						/>
+					)}
+					{nowPlayingPoll.data && (
+						<NowPlayingSlide
+							data={nowPlayingPoll.data}
+							rotationInterval={15000}
 						/>
 					)}
 					<Hsl data={hsl} rotationInterval={15000} {...freshness(hslPoll)} />

@@ -21,6 +21,7 @@ The main area rotates through these slides:
 | Namukilke: this week's most bought products and the most liked open wishes | namu2's `/api/infoscreen` | Needs `NAMU_INFOSCREEN_KEY`, the same value as namu2's `INFOSCREEN_API_KEY`. Hidden without it |
 | Biliskilke: this season's and the all-time top 10, and the latest games | Bilis-2's `/api/infoscreen` (bilis2.prodeko.org) | Public like the app itself. Hidden until the endpoint exists |
 | The most-voted active PTER ideas | `pter.prodeko.org/api/top-ideas` | Hidden when there are none |
+| What the guild room's Spotify is playing: cover, song, artist and progress, full screen | Spotify Web API | Same data as the sidebar card, see below. Hidden while nothing plays |
 | HSL departures and disruptions: Aalto metro, Innopolis, Tietotie (bus 52), Maari (tram 15) | Digitransit | Needs `HSL_SUBSCRIPTION_KEY`. Each group shows the walk from TUAS; departures one could not walk to in time are left out. Free city bikes at the four nearest stations ([citybik.es](https://citybik.es)) next to the disruption notices, hidden off-season |
 | Rain radar for the capital region | [FMI open data](https://en.ilmatieteenlaitos.fi/open-data) over [OpenStreetMap](https://www.openstreetmap.org) tiles | No keys. The map is greyed so the rain stands out |
 | Stock prices: S&P 500 (through the SPY ETF) and the Magnificent 7 | [Twelve Data](https://twelvedata.com) | Needs `TWELVE_DATA_API_KEY` (free plan: 8 symbols/min, 800/day, no indices). Refreshes every 15 minutes. Hidden without data |
@@ -82,9 +83,10 @@ them and none of them are in the built page.
 
 ## Spotify ("Nyt soi")
 
-The sidebar card shows what the guild room's Spotify account is playing. It
-needs a Spotify app and one sign-in by that account; until then the card
-stays hidden.
+The sidebar card shows what the guild room's Spotify account is playing,
+and a full-screen "Nyt soi" slide shows the same song once a round. Both
+appear only while something plays. They need a Spotify app and one sign-in
+by that account; until then they stay hidden.
 
 1. At https://developer.spotify.com/dashboard, signed in with the guild
    room account, create an app. Choose *Web API*, and add the redirect URI
