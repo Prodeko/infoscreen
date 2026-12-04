@@ -52,8 +52,8 @@ cp .env.example .env
 npm run dev
 ```
 
-and open http://localhost:5173. Without the HSL key and the Kiltiskamera
-password in `.env` those two parts stay empty; everything else works.
+and open http://localhost:5173. Without the HSL key in `.env` the departures
+stay empty; everything else works.
 
 The slides come from prodeko.org. To try slides before they are published,
 run the site from a checkout of
@@ -122,14 +122,13 @@ happened, `git checkout -- package-lock.json` undoes it.
 Create a `.env` file in the project root first:
 
 ```env
-KILTISKAMERA_ON_AIR_PASSWORD=secretpassword
 HSL_SUBSCRIPTION_KEY=your_hsl_subscription_key
 TWELVE_DATA_API_KEY=your_twelve_data_key
 NAMU_INFOSCREEN_KEY=same_as_namu2_INFOSCREEN_API_KEY
 ```
 
-The older `VITE_KILTISKAMERA_ON_AIR_PASSWORD` and `VITE_HSL_SUBSCRIPTION_KEY`
-names still work, but rename them when you next touch the file. Restart the
+The older `VITE_HSL_SUBSCRIPTION_KEY` name still works, but rename it when
+you next touch the file. Restart the
 service after changing `.env`: the proxy reads it on start.
 
 `scripts/pi-env.sh` does both from your own computer over ssh (the
@@ -138,8 +137,6 @@ Pi's `.env` in nano; with key names, e.g.
 `scripts/pi-env.sh HSL_SUBSCRIPTION_KEY`, it copies those lines from your own
 `.env`, replacing the Pi's old ones. Either way the previous file is kept as
 `.env.bak` and the service is restarted.
-
-`secretpassword` value can be looked up from the Azure environment values for kiltiskamera app.
 
 There is a systemd service in /etc/systemd/system/infoscreen.service which runs the preview server. Chrome is started on boot in kiosk mode and the configuration is in ~/.config/autostart/infoscreen.desktop.
 

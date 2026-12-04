@@ -144,13 +144,13 @@ const useAutoRefreshingViewerCount = (
 
 	const fetchViewerCount = useCallback(async () => {
 		try {
-			// The proxy in vite.config.ts adds the password
-			const response = await fetch('/kiltiskameraproxy/on_air')
+			// kiltis-app counts the members watching the camera at kiltis.prodeko.org
+			const response = await fetch('/kiltisproxy/api/kamera')
 			if (!response.ok) {
-				throw new Error(`on_air failed with status ${response.status}`)
+				throw new Error(`/api/kamera failed with status ${response.status}`)
 			}
-			const data = (await response.json()) as { onAir: boolean }
-			setOnAir(data.onAir)
+			const data = (await response.json()) as { viewers: number }
+			setOnAir(data.viewers > 0)
 			setFailed(false)
 		} catch (error) {
 			console.error(
