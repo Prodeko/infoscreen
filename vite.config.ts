@@ -19,14 +19,10 @@ const rewriteWithParam =
 export default defineConfig(({ mode }) => {
 	const env = loadEnv(mode, process.cwd(), '')
 
-	// The VITE_ names are what the Pi's .env used while these were baked into
-	// the page. They still work, but nothing reads them from the page anymore.
+	// The VITE_ name is what the Pi's .env used while the key was baked into
+	// the page. It still works, but nothing reads it from the page anymore.
 	const hslSubscriptionKey =
 		env.HSL_SUBSCRIPTION_KEY || env.VITE_HSL_SUBSCRIPTION_KEY || ''
-	const kiltiskameraPassword =
-		env.KILTISKAMERA_ON_AIR_PASSWORD ||
-		env.VITE_KILTISKAMERA_ON_AIR_PASSWORD ||
-		''
 
 	return {
 		// ilmoSignups serves /api/ilmo-signups, see server/ilmoSignups.ts;
@@ -105,14 +101,12 @@ export default defineConfig(({ mode }) => {
 						hslSubscriptionKey,
 					),
 				},
-				'/kiltiskameraproxy': {
-					target: 'https://kiltiskamera.prodeko.org',
+				// The camera's viewer count from kiltis-app's public /api/kamera.
+				// KILTIS_ORIGIN points it elsewhere, e.g. a local kiltis-app.
+				'/kiltisproxy': {
+					target: env.KILTIS_ORIGIN || 'https://kiltis.prodeko.org',
 					changeOrigin: true,
-					rewrite: rewriteWithParam(
-						'/kiltiskameraproxy',
-						'password',
-						kiltiskameraPassword,
-					),
+					rewrite: (path) => path.replace(/^\/kiltisproxy/, ''),
 				},
 				// Namukilke (namu2) /api/infoscreen. The key is sent as a header from
 				// here, so it's not part of the page. NAMU_ORIGIN points it elsewhere,
