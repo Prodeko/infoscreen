@@ -57,6 +57,9 @@ const loadMenus = async () => {
 	return { menus, restaurants }
 }
 
+// Sindi's advent calendar is hidden for now; set to true to bring it back
+const SHOW_JOULUKALENTERI = false
+
 const loadJoulukalenteri = () => loadTelegramPost(JOULUKALENTERI_CHANNEL)
 
 const loadTiedote = () => fetchJson<TiedoteCategory[]>('/tiedoteproxy/content/')
@@ -378,7 +381,8 @@ const App = () => {
 							{...freshness(telegramPoll)}
 						/>
 					)}
-					{joulukalenteriPoll.data &&
+					{SHOW_JOULUKALENTERI &&
+						joulukalenteriPoll.data &&
 						isRecentTelegramPost(joulukalenteriPoll.data) && (
 							<Joulukalenteri
 								key={joulukalenteriPoll.data.url}
